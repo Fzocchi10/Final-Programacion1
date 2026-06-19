@@ -16,6 +16,7 @@ import proyectoFinal.familia.Dto.RespetableDto;
 import proyectoFinal.familia.entity.Criminal;
 import proyectoFinal.familia.entity.Integrante;
 import proyectoFinal.familia.entity.Respetable;
+import proyectoFinal.familia.entity.Titulo;
 import proyectoFinal.familia.store.Store;
 
 @RestController
@@ -51,27 +52,41 @@ public class IntegranteController {
         	}	
 	}
 	
-	@PutMapping("/modificarCriminal")
-	public void modificar(@RequestBody CriminalDto cDto ) {
+	@PutMapping("/agregarTitulo/{id}")
+	public String agregarTitulo(@PathVariable Integer id, @RequestBody Titulo titulo) {
+		Respetable existingRespetable = (Respetable) Store.getInstance().findById(id);
+		if (existingRespetable != null) {
+			existingRespetable.add(titulo);
+		}
+		
+		return "Se agrego el titulo " + titulo.getDescripcion() + " al id " + id; 
+	}
+	
+	@PutMapping("/modificarNombreCriminal")
+	public String modificar(@RequestBody CriminalDto cDto ) {
 		Integrante existingCriminal =(Criminal) Store.getInstance().findById(cDto.getId());
 		
 		if (existingCriminal != null) {
 			existingCriminal.setNombre(cDto.getNombre());
 		}
+		return "Criminal con el id "+ cDto.getId() + "se le ha modificado el nombre";
+		
 	}
-	@PutMapping("/modificarRespetable")
-	public void modificar(@RequestBody RespetableDto rDto ) {
-		Integrante existingRespetable =(Respetable) Store.getInstance().findById(rDto.getId());
+	@PutMapping("/modificarNombreRespetable")
+	public String modificar(@RequestBody RespetableDto rDto ) {
+		Respetable existingRespetable =(Respetable) Store.getInstance().findById(rDto.getId());
 		
 		if (existingRespetable != null) {
 			existingRespetable.setNombre(rDto.getNombre());
 		}
+		
+		return "Respetable con el id "+ rDto.getId() + "se le ha modificado el nombre";
 	}
 	
 	@DeleteMapping("/eliminarIntegrante/{id}")
-	public Collection<Integrante> eliminar (@PathVariable Integer id) {
+	public String eliminar (@PathVariable Integer id) {
 			Store.getInstance().remove(id);
-			return Store.getInstance().findAll();
+			return "Se elimino el integrante con id " + id;
 
 	}
 }

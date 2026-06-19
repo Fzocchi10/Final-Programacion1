@@ -3,6 +3,8 @@ package proyectoFinal.familia.entity;
 public class Titulo {
 
 	private String descripcion;
+	 
+	public Titulo() {}
 
 	public Titulo(String descripcion) {
 		this.descripcion = descripcion;

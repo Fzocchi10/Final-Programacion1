@@ -39,7 +39,7 @@ public class Store {
 	
 	public Integrante findById(Integer id) {
 		return this.integrantes.stream()
-									.filter(i -> i.getId().equals(id))
+									.filter(i -> id.equals(i.getId()))
 									.findAny()
 									.orElse(null);
 	}

@@ -23,8 +23,13 @@ public class Respetable extends Integrante {
 		return this.titulos;
 	}
 	
+	
 	public Boolean getTieneCargoPolitico() {
 		return this.tieneCargoPolitico;
+	}
+	
+	public void setCargoPolitico (Boolean nuevoValor) {
+		this.tieneCargoPolitico = nuevoValor;
 	}
 
 	// metodos
