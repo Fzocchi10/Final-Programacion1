@@ -8,5 +8,5 @@ public class Cuchillo extends Arma {
 	public Cuchillo(Integer puntosDeHonor) {
 		super(puntosDeHonor, POTENCIA_DESTRUCTIVA);
 	}
-
+	
 }

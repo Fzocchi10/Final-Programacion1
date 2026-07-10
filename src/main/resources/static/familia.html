@@ -1,170 +1,132 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-    <meta charset="utf-8">
-    <title>La Familia - Panel de Control</title>
-    <link rel="stylesheet" type="text/css" href="mystyle.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Proyecto Familia</title>
+
+    <link rel="stylesheet" href="mystyle.css">
 </head>
 
-<body>	
-    <!-- Header -->
-    <header class="header">
-        <h1>La Familia</h1>
-        <p>Panel de administración criminal y de influencia política. Registre, modifique, elimine y evalúe la jerarquía de los integrantes de la organización.</p>
-    </header>
+<body>
 
-    <!-- Main Dashboard Container -->
-    <main class="dashboard-container">
-        
-        <!-- Left Panel: Members List -->
-        <section class="panel">
-            <div class="panel-title">
-                <span>Integrantes de la Organización</span>
-                <span id="memberCount" style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 400;">Cargando...</span>
-            </div>
-            
-            <!-- Search & Filters -->
-            <div class="controls-row">
-                <div class="search-wrapper">
-                    <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre o ID...">
-                </div>
-                <div class="filter-group">
-                    <button id="filterAll" class="filter-btn active" onclick="filterMembers('all')">Todos</button>
-                    <button id="filterCriminals" class="filter-btn" onclick="filterMembers('criminal')">Criminales</button>
-                    <button id="filterRespectables" class="filter-btn" onclick="filterMembers('respetable')">Respetables</button>
-                </div>
-            </div>
+    <h1>Proyecto Familia</h1>
 
-            <!-- Dynamic Members Grid -->
-            <div id="membersList" class="members-list">
-                <!-- Dynamically populated via script.js -->
-                <div class="empty-state">
-                    <div class="empty-icon">⏳</div>
-                    <p>Obteniendo registros de la base de datos de la familia...</p>
-                </div>
-            </div>
-        </section>
+    <section>
 
-        <!-- Right Panel: Operations Panel (Tabs) -->
-        <section class="panel">
-            <h2 class="panel-title">Operaciones de Personal</h2>
-            
-            <!-- Tabs Navigation -->
-            <nav class="tabs-header">
-                <button class="tab-btn active" data-tab="add-criminal" onclick="switchTab('add-criminal')">Criminal</button>
-                <button class="tab-btn" data-tab="add-respetable" onclick="switchTab('add-respetable')">Respetable</button>
-                <button class="tab-btn" data-tab="modify" onclick="switchTab('modify')">Modificar</button>
-            </nav>
+        <h2>Listar Integrantes</h2>
 
-            <!-- Tab Content: Add Criminal -->
-            <div id="tab-add-criminal" class="tab-content active">
-                <form id="formAgregarCriminal" onsubmit="return false;">
-                    <div class="form-group">
-                        <label for="idAC">Identificación (ID)</label>
-                        <input type="number" id="idAC" class="form-input" placeholder="Ej: 101" required>
-                    </div>
+        <button onclick="listar()">Listar</button>
 
-                    <div class="form-group">
-                        <label for="nombreAC">Alias / Nombre</label>
-                        <input type="text" id="nombreAC" class="form-input" placeholder="Ej: Tony 'El Gordo'" required>
-                    </div>
+    </section>
 
-                    <div class="form-group">
-                        <label for="puntosAC">Puntos de Honor Iniciales</label>
-                        <input type="number" id="puntosAC" class="form-input" placeholder="Ej: 80" required>
-                    </div>
+    <section>
 
-                    <div class="form-group">
-                        <label>Armas del Arsenal</label>
-                        <div class="weapons-selector">
-                            <span class="weapon-pill" data-weapon="cuchillo" onclick="toggleWeaponSelect(this)">🔪 Cuchillo</span>
-                            <span class="weapon-pill" data-weapon="ametralladora" onclick="toggleWeaponSelect(this)">🔫 Ametralladora</span>
-                            <span class="weapon-pill" data-weapon="bomba" onclick="toggleWeaponSelect(this)">💣 Bomba</span>
-                        </div>
-                    </div>
+        <h2>Agregar Criminal</h2>
 
-                    <button type="button" class="btn-submit btn-submit-crimson" onclick="agregarCriminal()">
-                        <span>Agregar Criminal</span>
-                    </button>
-                </form>
-            </div>
+        <input id="cId" placeholder="Id">
+        <input id="cNombre" placeholder="Nombre">
 
-            <!-- Tab Content: Add Respectable -->
-            <div id="tab-add-respetable" class="tab-content">
-                <form id="formAgregarRespetable" onsubmit="return false;">
-                    <div class="form-group">
-                        <label for="idAR">Identificación (ID)</label>
-                        <input type="number" id="idAR" class="form-input" placeholder="Ej: 202" required>
-                    </div>
+        <button onclick="agregarCriminal()">Agregar</button>
 
-                    <div class="form-group">
-                        <label for="nombreAR">Nombre Completo</label>
-                        <input type="text" id="nombreAR" class="form-input" placeholder="Ej: Don Salvatore" required>
-                    </div>
+    </section>
 
-                    <div class="form-group">
-                        <label for="puntosAR">Puntos de Honor</label>
-                        <input type="number" id="puntosAR" class="form-input" placeholder="Ej: 90" required>
-                    </div>
+    <section>
 
-                    <div class="form-group">
-                        <label for="titulosAR">Títulos Honoríficos</label>
-                        <input type="text" id="titulosAR" class="form-input" placeholder="Ej: Senador, Abogado (separados por coma)">
-                    </div>
+        <h2>Agregar Respetable</h2>
 
-                    <div class="form-group" style="margin-top: 8px;">
-                        <label class="checkbox-label">
-                            <input type="checkbox" id="cargosAR">
-                            <span class="checkbox-custom"></span>
-                            <span>¿Posee Cargo Político Activo?</span>
-                        </label>
-                    </div>
+        <input id="rId" placeholder="Id">
+        <input id="rNombre" placeholder="Nombre">
 
-                    <button type="button" class="btn-submit btn-submit-gold" onclick="agregarRespetable()">
-                        <span>Agregar Respetable</span>
-                    </button>
-                </form>
-            </div>
+        <button onclick="agregarRespetable()">Agregar</button>
 
-            <!-- Tab Content: Modify Member -->
-            <div id="tab-modify" class="tab-content">
-                <div class="modify-banner">
-                    💡 Seleccione <strong>"Editar"</strong> en la tarjeta del integrante en la lista de la izquierda para precargar sus datos automáticamente, o ingrese los valores manualmente.
-                </div>
-                <form id="formModificarIntegrante" onsubmit="return false;">
-                    <div class="form-group">
-                        <label for="typeM">Tipo de Integrante</label>
-                        <select id="typeM" class="form-input" style="background-image: none;" onchange="toggleModifyFields()">
-                            <option value="criminal">Criminal</option>
-                            <option value="respetable">Respetable</option>
-                        </select>
-                    </div>
+    </section>
 
-                    <div class="form-group">
-                        <label for="idM">ID del Integrante a Modificar</label>
-                        <input type="number" id="idM" class="form-input" placeholder="Ingrese ID existente" required>
-                    </div>
+    <section>
 
-                    <div class="form-group">
-                        <label for="nombreM">Nuevo Alias / Nombre</label>
-                        <input type="text" id="nombreM" class="form-input" placeholder="Ej: Tony 'El Jefe'" required>
-                    </div>
+        <h2>Modificar Criminal</h2>
 
-                    <button type="button" class="btn-submit btn-submit-cyan" onclick="ejecutarModificacion()">
-                        <span>Guardar Cambios</span>
-                    </button>
-                </form>
-            </div>
-        </section>
+        <input id="mcId" placeholder="Id">
+        <input id="mcNombre" placeholder="Nuevo Nombre">
 
-    </main>
+        <button onclick="modificarCriminal()">Modificar</button>
 
-    <!-- Toast Notifications Container -->
-    <div id="toastContainer" class="toast-container"></div>
+    </section>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <section>
+
+        <h2>Modificar Respetable</h2>
+
+        <input id="mrId" placeholder="Id">
+        <input id="mrNombre" placeholder="Nuevo Nombre">
+
+        <button onclick="modificarRespetable()">Modificar</button>
+
+    </section>
+
+    <section>
+
+        <h2>Agregar Título</h2>
+
+        <input id="tituloId" placeholder="Id Respetable">
+        <input id="descripcion" placeholder="Descripción">
+
+        <button onclick="agregarTitulo()">Agregar</button>
+
+    </section>
+
+    <section>
+
+        <h2>Agregar Bomba</h2>
+
+        <input id="bombaId" placeholder="Id Criminal">
+
+        <button onclick="agregarBomba()">Agregar</button>
+
+    </section>
+
+    <section>
+
+        <h2>Agregar Cuchillo</h2>
+
+        <input id="cuchilloId" placeholder="Id Criminal">
+        <input id="honor" placeholder="Puntos Honor">
+
+        <button onclick="agregarCuchillo()">Agregar</button>
+
+    </section>
+
+    <section>
+
+        <h2>Agregar Ametralladora</h2>
+
+        <input id="ametralladoraId" placeholder="Id Criminal">
+        <input id="potencia" placeholder="Potencia">
+
+        <button onclick="agregarAmetralladora()">Agregar</button>
+
+    </section>
+
+    <section>
+
+        <h2>Eliminar Integrante</h2>
+
+        <input id="eliminarId" placeholder="Id">
+
+        <button onclick="eliminar()">Eliminar</button>
+
+    </section>
+
+    <section>
+
+        <h2>Respuesta</h2>
+
+        <pre id="respuesta"></pre>
+
+    </section>
+
     <script src="script.js"></script>
+
 </body>
+
 </html>
